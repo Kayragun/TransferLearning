@@ -1,6 +1,17 @@
 # Transfer Learning — Flower Classification with EfficientNetB0
 
-CMPE452 project implementing transfer learning on the TensorFlow Flowers dataset using EfficientNetB0.
+Advanced Deep Learning project implementing transfer learning on the TensorFlow Flowers dataset using EfficientNetB0.
+
+## Why Transfer Learning?
+
+Training a deep neural network from scratch requires massive amounts of labeled data and days of GPU time. Transfer learning sidesteps both problems: we take EfficientNetB0, already trained on 1.2 million ImageNet images, and reuse the visual features it has learned (edges, textures, shapes) for our flower classification task.
+
+The key advantages over training from scratch:
+
+- **Less data needed** — The backbone already understands visual structure; we only need enough data to learn the flower-specific patterns on top.
+- **Faster training** — Phase 1 trains only the new classification head (a few thousand parameters) instead of millions. Total training time drops from hours to minutes.
+- **Better accuracy** — Features learned from ImageNet generalize well to new visual tasks. A randomly initialized network of the same size would underfit badly on a 3,670-image dataset.
+- **Lower compute cost** — No need for a large GPU cluster; a single T4 on Google Colab is sufficient.
 
 ## Overview
 
@@ -11,7 +22,6 @@ Classifies 5 flower species (daisy, dandelion, roses, sunflowers, tulips) using 
 | File | Description |
 |------|-------------|
 | `transfer_learning.ipynb` | Main notebook — full pipeline, ready to run on Colab |
-| `transfer_learning_rehberi.md` | Technical guide on transfer learning concepts and workflow |
 
 ## Quick Start (Google Colab)
 
